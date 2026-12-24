@@ -6,7 +6,6 @@ import { contactFormSchema } from '@/lib/validations';
 export async function POST(req: NextRequest) {
   try {
     const body = await req.json();
-    console.log('[send-email] Received request body:', JSON.stringify(body, null, 2));
 
     // Validate the request body
     const validationResult = contactFormSchema.safeParse(body);
@@ -20,7 +19,6 @@ export async function POST(req: NextRequest) {
     }
 
     const validatedData = validationResult.data;
-    console.log('[send-email] Validated data:', JSON.stringify(validatedData, null, 2));
 
     // Check if API key is configured
     if (!process.env.RESEND_API_KEY) {
@@ -35,7 +33,6 @@ export async function POST(req: NextRequest) {
     const resend = new Resend(process.env.RESEND_API_KEY);
     // Trim whitespace/newlines from email to prevent validation errors
     const recipientEmail = (process.env.CONTACT_EMAIL_TO || 'Jklwoodcrafts@yahoo.co.uk').trim();
-    console.log('[send-email] Sending email to:', JSON.stringify(recipientEmail));
 
     // Send email using Resend
     const { data, error } = await resend.emails.send({
